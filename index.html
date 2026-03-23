@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tenho algo pra te falar...</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400;600&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #fafafa 0%, #521a1a 100%);
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+        }
+
+        .card {
+            position: relative; /* IMPORTANTE */
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 450px;
+            width: 85%;
+            z-index: 10;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #d63384;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #4a4a4a;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .btn-container {
+            position: relative;
+            height: 80px;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        #sim {
+            background: #ff4d6d;
+            color: white;
+            animation: pulsar 1.5s infinite;
+        }
+
+        #nao {
+            background: #e9ecef;
+            color: #6c757d;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        @keyframes pulsar {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.08); box-shadow: 0 0 20px rgba(202, 28, 28, 0.548); }
+            100% { transform: scale(1); }
+        }
+
+        .coracao-queda {
+            position: absolute;
+            top: -20px;
+            font-size: 24px;
+            pointer-events: none;
+            animation: cair linear forwards;
+        }
+
+        @keyframes cair {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card" id="conteudo">
+        <div style="font-size: 45px;">💍</div>
+        <h1>Olha, eu queria falar isso a muito tempo...</h1>
+
+        <p>
+            Seguinte, eu tentei achar as palavras certas, mas faltam palavras, pra eu me expressar e mostrar oq sinto de verdade.
+            Você faz meus dias melhores e eu não consigo mais imaginar minha rotina sem o seu sorriso.
+            <br><br>
+            <b>thuany raiane monteiro você aceita namorar comigo?</b>
+        </p>
+
+        <div class="btn-container">
+            <button id="sim" onclick="vitoria()">Sim!</button>
+            <button id="nao" ontouchstart="fugir()" onclick="fugir()">Não</button>
+        </div>
+    </div>
+
+    <script>
+        function fugir() {
+            const btnNao = document.getElementById('nao');
+            const container = document.querySelector('.btn-container');
+
+            const maxX = container.clientWidth - btnNao.offsetWidth;
+            const maxY = container.clientHeight - btnNao.offsetHeight;
+
+            const x = Math.random() * maxX;
+            const y = Math.random() * maxY;
+
+            btnNao.style.left = x + 'px';
+            btnNao.style.top = y + 'px';
+        }
+
+        function vitoria() {
+            const card = document.getElementById('conteudo');
+            card.innerHTML = `
+                <div style="font-size: 60px;">❤️</div>
+                <h1 style="font-size: 3rem;">Aê! ❤️</h1>
+                <p>
+                Você não imagina o quanto eu te amo. Prometo te fazer a pessoa mais feliz desse mundo.
+                Nunca fui de demonstrar muito, mas com você é diferente.
+                Desde a primeira vez que te vi, eu sabia que você era diferente.
+                Eu penso em você todos os dias. Eu te amo muito, minha preta.
+                </p>
+            `;
+            setInterval(criarCoracao, 150);
+        }
+
+        function criarCoracao() {
+            const coracoes = ['❤️', '💖', '✨', '🌸', '💘'];
+            const c = document.createElement('div');
+
+            c.classList.add('coracao-queda');
+            c.innerHTML = coracoes[Math.floor(Math.random() * coracoes.length)];
+            c.style.left = Math.random() * 100 + 'vw';
+            c.style.animationDuration = Math.random() * 2 + 3 + 's';
+            c.style.opacity = Math.random();
+
+            document.body.appendChild(c);
+            setTimeout(() => c.remove(), 5000);
+        }
+    </script>
+
+</body>
+</html>
